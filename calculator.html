@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payoff Calculator</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+               max-width: 500px; margin: 20px auto; padding: 15px; background-color: #f4f4f4; border-radius: 8px; }
+        div { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select { width: 95%; padding: 10px; font-size: 1.1em; border-radius: 5px; border: 1px solid #ccc; }
+        h1 { text-align: center; color: #005a9c; }
+        #result { font-size: 2.5em; font-weight: bold; color: green; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>My Payoff Calculator</h1>
+
+    <div>
+        <label for="group_payoff">Group Payoff (from experimenter):</label>
+        <input type="number" id="group_payoff" oninput="calculatePayoff()">
+    </div>
+    
+    <div>
+        <label for="contrib">My Contribution:</label>
+        <input type="number" id="contrib" oninput="calculatePayoff()">
+    </div>
+
+    <div>
+        <label for="x">Rewards I Received (x):</label>
+        <input type="number" id="x" value="0" oninput="calculatePayoff()">
+    </div>
+
+    <div>
+        <label for="y">Punishments I Received (y):</label>
+        <input type="number" id="y" value="0" oninput="calculatePayoff()">
+    </div>
+
+    <div>
+        <label for="action">My Action (to get +1):</label>
+        <select id="action" onchange="calculatePayoff()">
+            <option value="1">I took NO action (Kept my 1 EUR)</option>
+            <option value="0">I Punished or Rewarded</option>
+        </select>
+    </div>
+
+    <hr>
+    <div id="result">0.00</div>
+
+    <script>
+        function calculatePayoff() {
+            // Get all values, default to 0 if blank
+            const group = parseFloat(document.getElementById('group_payoff').value) || 0;
+            const contrib = parseFloat(document.getElementById('contrib').value) || 0;
+            const x = parseFloat(document.getElementById('x').value) || 0;
+            const y = parseFloat(document.getElementById('y').value) || 0;
+            const no_action = parseFloat(document.getElementById('action').value) || 0;
+
+            // Run your formula
+            const total = (10 - contrib) + group + (3 * x) - (3 * y) + no_action;
+
+            // Display the result
+            document.getElementById('result').innerText = total.toFixed(2);
+        }
+        
+        // Calculate on page load
+        calculatePayoff();
+    </script>
+
+</body>
+</html>
